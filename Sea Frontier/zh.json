@@ -1,0 +1,150 @@
+{
+  "app": {
+    "title": "Sea Frontier"
+  },
+  "topPanel": {
+    "rankButton": "🏆 排行榜",
+    "playerInfo": {
+      "name": "玩家",
+      "rank": "水手",
+      "country": "俄罗斯",
+      "xp": "经验"
+    },
+    "balances": {
+      "oil": "石油:",
+      "ton": "TON:"
+    }
+  },
+  "oilPlatform": {
+    "collectButton": "收集石油",
+    "upgradesButton": "升级"
+  },
+  "fortuneWheel": "幸运转盘",
+  "bottomMenu": {
+    "friends": "好友",
+    "quests": "任务",
+    "shop": "商店",
+    "play": "玩",
+    "drop": "空投",
+    "about": "关于"
+  },
+  "eventContainer": {
+    "title": "事件!",
+    "closeButton": "关闭"
+  },
+  "wheelContainer": {
+    "title": "幸运转盘",
+    "spinButton": "旋转",
+    "closeButton": "关闭"
+  },
+  "battleMode": {
+    "classic": "与机器人对战",
+    "extended": "扩展机器人对战",
+    "online": "在线对战 (1对1)",
+    "tournament": "三局两胜锦标赛",
+    "back": "返回"
+  },
+  "allianceContainer": {
+    "title": "联盟",
+    "createButton": "创建联盟",
+    "joinButton": "加入联盟",
+    "leaveButton": "离开联盟",
+    "benefitsTitle": "联盟福利"
+  },
+  "multiplayerContainer": {
+    "title": "多人游戏",
+    "playersOnline": "在线玩家",
+    "challengeButton": "发起挑战",
+    "tradeButton": "提议交易",
+    "systemTitle": "交易系统",
+    "tradeOfferButton": "发送报价"
+  },
+  "battleContainer": {
+    "title": "海战",
+    "gameModes": {
+      "classic": "经典",
+      "extended": "扩展"
+    },
+    "fieldSizeSelector": {
+      "label": "战场大小:",
+      "size10": "10×10",
+      "size12": "12×12"
+    },
+    "battleControls": {
+      "autoPlace": "自动部署",
+      "startBattle": "开始战斗",
+      "surrender": "投降"
+    }
+  },
+  "settingsModal": {
+    "title": "设置",
+    "sound": "声音",
+    "vibration": "振动",
+    "closeButton": "关闭"
+  },
+  "walletModal": {
+    "title": "钱包",
+    "buyOilTon": "用TON购买石油",
+    "buyOilStars": "用Telegram Stars购买",
+    "transactionHistory": "交易历史",
+    "withdrawButton": "提现申请",
+    "closeButton": "关闭"
+  },
+  "chestModal": {
+    "title": "每日任务",
+    "claimButton": "领取奖励",
+    "closeButton": "关闭"
+  },
+  "raffleModal": {
+    "title": "每周抽奖",
+    "buyTicketButton": "购买彩票",
+    "historyButton": "抽奖历史",
+    "closeButton": "关闭"
+  },
+  "statsModal": {
+    "title": "玩家统计",
+    "closeButton": "关闭"
+  },
+  "friendsModal": {
+    "title": "好友",
+    "referralSystem": "推荐系统",
+    "referralLinkLabel": "您的推荐链接:",
+    "copyButton": "复制链接",
+    "yourReferrals": "您的推荐人",
+    "yourBonus": "您的奖金",
+    "referralRewardLabel": "已获得:",
+    "activeReferralsLabel": "活跃推荐人:",
+    "closeButton": "关闭"
+  },
+  "upgradesContainer": {
+    "title": "平台升级",
+    "upgradeStorage": "升级存储",
+    "upgradeGenerator": "升级发电机",
+    "hireWorkers": "雇佣工人",
+    "upgradePump": "升级泵",
+    "closeButton": "关闭"
+  },
+  "rankPage": {
+    "title": "军衔系统",
+    "rankHistoryTitle": "晋升历史",
+    "closeButton": "关闭"
+  },
+  "adminPage": {
+    "title": "管理员面板 Sea Frontier",
+    "logoutLink": "退出",
+    "tabs": {
+      "economy": "经济",
+      "upgrades": "升级",
+      "events": "事件",
+      "shop": "商店",
+      "users": "用户",
+      "content": "内容",
+      "donations": "捐赠",
+      "analytics": "分析",
+      "settings": "设置",
+      "notifications": "通知",
+      "ranks": "军衔",
+      "battle": "战斗"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "sea-frontier",
+  "version": "1.0.0",
+  "description": "Telegram Mini App with clicker mechanics, sea battle and TON blockchain integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "telegram",
+    "mini-app",
+    "clicker",
+    "game",
+    "ton",
+    "blockchain"
+  ],
+  "engines": {
+    "node": "18.x"
+  },
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": "18.x"
+  },
+  "dependencies": {
+    "mime": "^3.0.0"
+  }
+}

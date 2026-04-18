@@ -1,0 +1,35 @@
+version: 1
+
+app:
+  main: server.js
+  nodejs_version: 18.x
+
+runtime:
+  type: nodejs
+  version: 18.x
+
+build:
+  install_command: npm install
+  working_directory: ./
+
+deploy:
+  port: $PORT
+  env:
+    NODE_ENV: production
+
+meta:
+  name: Sea Frontier
+  description: "Telegram Mini App with clicker mechanics, sea battle and TON blockchain integration"
+  version: 1.0.0
+  author: ""
+  license: MIT
+
+ignore:
+  - .git
+  - .gitignore
+  - node_modules
+  - npm-debug.log
+  - README.md
+  - instructions.md
+  - .DS_Store
+  - *.local

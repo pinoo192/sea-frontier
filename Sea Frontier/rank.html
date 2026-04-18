@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Звания — Sea Frontier</title>
+  <link href="./style.css" rel="stylesheet">
+  <style>
+    #rank-page {
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    .rank-category {
+      margin-bottom: 30px;
+    }
+    .rank-category h2 {
+      border-bottom: 2px solid #000;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+    .rank-item {
+      display: flex;
+      align-items: center;
+      background: #f0f0f0;
+      border: 1px solid #000;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .rank-portrait {
+      width: 80px;
+      height: 80px;
+      background: #ddd;
+      border: 1px solid #000;
+      border-radius: 8px;
+      margin-right: 15px;
+      overflow: hidden;
+    }
+    .rank-info {
+      flex: 1;
+    }
+    .rank-info h3 {
+      margin: 0 0 5px 0;
+      color: #000;
+    }
+    .rank-progress-bar {
+      width: 100%;
+      height: 20px;
+      background: #e0e0e0;
+      border: 1px solid #000;
+      border-radius: 10px;
+      margin: 5px 0;
+      overflow: hidden;
+    }
+    .rank-progress-fill {
+      height: 100%;
+      background: linear-gradient(45deg, #4caf50, #8bc34a);
+      width: 0%;
+    }
+    .rank-privileges {
+      font-size: 0.9em;
+      color: #666;
+    }
+    #current-rank-display {
+      text-align: center;
+      margin: 20px 0;
+      padding: 15px;
+      background: #ffeb3b;
+      border: 2px solid #000;
+      border-radius: 8px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    #rank-history {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border: 1px dashed #000;
+      border-radius: 5px;
+    }
+    #rank-history h3 {
+      margin: 0 0 10px 0;
+      text-align: center;
+    }
+    #history-list {
+      list-style: none;
+      padding: 0;
+    }
+    #history-list li {
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .close-button {
+      display: block;
+      width: 80%;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="rank-page">
+    <h1>Система званий</h1>
+    <div id="current-rank-display">Матрос — Lvl 1</div>
+
+    <div id="rank-categories">
+      <!-- Категории званий будут добавлены через JavaScript -->
+    </div>
+
+    <div id="rank-history">
+      <h3>История повышений</h3>
+      <ul id="history-list">
+        <!-- История будет добавлена через JavaScript -->
+      </ul>
+    </div>
+
+    <button class="close-button" onclick="window.close()">Закрыть</button>
+  </div>
+
+  <script>
+    // Подключение к основному приложению для получения состояния
+    const state = window.opener?.state || {
+      rank: 'Матрос',
+      xp: 0,
+      rankLevel: 1,
+      rankHistory: []
+    };
+
+    // Обновление текущего звания
+    document.getElementById('current-rank-display').textContent = 
+      `${state.rank} — Lvl ${state.rankLevel}`;
+
+    // Загрузка конфигурации званий
+    fetch('rankConfig.json')
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById('rank-categories');
+        
+        data.categories.forEach(category => {
+          const categoryEl = document.createElement('div');
+          categoryEl.className = 'rank-category';
+          categoryEl.innerHTML = `<h2>${category.name}</h2>`;
+          
+          category.levels.forEach(level => {
+            const itemEl = document.createElement('div');
+            itemEl.className = 'rank-item';
+            
+            const progress = state.xp >= level.xp ? 100 : 
+              state.xp < level.xp && (category.levels.indexOf(level) === 0 || state.xp >= category.levels[category.levels.indexOf(level)-1].xp) ?
+              ((state.xp - (category.levels[category.levels.indexOf(level)-1]?.xp || 0)) / (level.xp - (category.levels[category.levels.indexOf(level)-1]?.xp || 0))) * 100 :
+              100;
+            
+            itemEl.innerHTML = `
+              <div class="rank-portrait"></div>
+              <div class="rank-info">
+                <h3>${level.rank}</h3>
+                <div class="rank-progress-bar">
+                  <div class="rank-progress-fill" style="width: ${progress}%"></div>
+                </div>
+                <div>Требуется: ${level.xp} XP</div>
+                <div class="rank-privileges">Бонус: +${level.bonus}% к добыче oil</div>
+                <div class="rank-privileges">Привилегии: ${level.privileges}</div>
+              </div>
+            `;
+            
+            categoryEl.appendChild(itemEl);
+          });
+          
+          container.appendChild(categoryEl);
+        });
+        
+        // Обновление истории
+        const historyList = document.getElementById('history-list');
+        if (state.rankHistory && state.rankHistory.length > 0) {
+          state.rankHistory.slice(-5).reverse().forEach(record => {
+            const li = document.createElement('li');
+            li.textContent = `${record.rank} — ${record.date}`;
+            historyList.appendChild(li);
+          });
+        } else {
+          const li = document.createElement('li');
+          li.textContent = 'Повышений пока не было';
+          historyList.appendChild(li);
+        }
+      })
+      .catch(err => console.error('Ошибка загрузки званий:', err));
+  </script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sea Frontier</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <link href="./style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <div class="grid">
+      <!-- Верхняя панель с информацией об игроке -->
+      <div id="top-panel">
+        <div id="player-info">
+          <div id="avatar-container" style="cursor: pointer;">
+            <img id="player-avatar" src="https://ui-avatars.com/api/?name=Player&background=random" alt="Avatar" style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #000;">
+          </div>
+          <!-- Кнопка рейтинга -->
+          <div id="rank-button-container" style="cursor: pointer; text-align: center; margin-left: 10px;">
+            <div id="rank-button" style="font-size: 18px; font-weight: bold;">🏆 Топ</div>
+            <!-- Выпадающее меню -->
+            <div id="rank-dropdown" style="display: none; position: absolute; background: white; border: 2px solid #000; border-radius: 8px; padding: 5px; z-index: 1001; min-width: 160px; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.2);">
+              <div class="rank-option" data-period="today" data-mode="classic" style="padding: 8px; cursor: pointer; border-bottom: 1px solid #eee;">Сегодня (Классический)</div>
+              <div class="rank-option" data-period="today" data-mode="extended" style="padding: 8px; cursor: pointer; border-bottom: 1px solid #eee;">Сегодня (Расширенный)</div>
+              <div class="rank-option" data-period="week" data-mode="classic" style="padding: 8px; cursor: pointer; border-bottom: 1px solid #eee;">Неделя (Классический)</div>
+              <div class="rank-option" data-period="week" data-mode="extended" style="padding: 8px; cursor: pointer; border-bottom: 1px solid #eee;">Неделя (Расширенный)</div>
+              <div class="rank-option" data-period="month" data-mode="classic" style="padding: 8px; cursor: pointer; border-bottom: 1px solid #eee;">Месяц (Классический)</div>
+              <div class="rank-option" data-period="month" data-mode="extended" style="padding: 8px; cursor: pointer; border-bottom: 1px solid #eee;">Месяц (Расширенный)</div>
+              <div class="rank-option" data-period="all" data-mode="classic" style="padding: 8px; cursor: pointer; border-bottom: 1px solid #eee;">Всё время (Классический)</div>
+              <div class="rank-option" data-period="all" data-mode="extended" style="padding: 8px; cursor: pointer;">Всё время (Расширенный)</div>
+            </div>
+          </div>
+          <div id="player-details">
+            <div id="player-name" style="font-weight: bold; font-size: 1.1em;">Игрок</div>
+            <div id="player-rank" style="color: #666; font-size: 0.9em;">Матрос</div>
+            <div id="player-country" style="font-size: 0.8em; color: #888;">Россия</div>
+          </div>
+          <div id="xp-container" style="margin-left: 10px; flex: 1;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8em; color: #666;">
+              <span>Опыт</span>
+              <span id="xp-text">0 / 1000</span>
+            </div>
+            <div class="progress" style="width: 100%; margin-top: 5px;">
+              <div class="progress-bar" id="xp-progress" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Балансы и настройки -->
+        <div id="balances-settings">
+          <div id="balances">
+            <div class="balance-item">
+              <span>Oil:</span>
+              <span id="oil-amount">0</span>
+            </div>
+            <div class="balance-item">
+              <span>TON:</span>
+              <span id="ton-amount">0</span>
+            </div>
+          </div>
+          <div id="settings-container">
+            <button id="settings-button" style="background: none; border: none; font-size: 24px; cursor: pointer;">⚙️</button>
+          </div>
+          
+          <!-- Кошелек -->
+          <div id="wallet-container">
+            <button id="wallet-button" style="background: none; border: none; font-size: 24px; cursor: pointer;">👛</button>
+          </div>
+          
+          <!-- Сундук с заданиями -->
+          <div id="chest-container">
+            <button id="chest-button" style="background: none; border: none; font-size: 24px; cursor: pointer;">🎁</button>
+          </div>
+          
+          <!-- Розыгрыш -->
+          <div id="raffle-container">
+            <div id="raffle-logo" style="cursor: pointer; text-align: center;">
+              <div style="font-size: 24px;">🎟️</div>
+              <div style="font-size: 12px;">Еженедельный розыгрыш</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Нефтяная платформа -->
+      <div id="oil-platform">
+        <div class="waves"></div>
+        <div class="platform"></div>
+        <div class="birds"></div>
+        <button id="collect-oil" style="margin-top: 10px; padding: 10px; font-size: 16px;">Собрать Oil</button>
+        <button id="upgrades-button" style="margin-top: 5px; padding: 5px; font-size: 12px;">Апгрейды</button>
+      </div>
+      
+      <!-- Колесо фортуны -->
+      <div id="fortune-container">
+        <button id="fortune-wheel" style="font-size: 16px; padding: 10px;">Колесо фортуны</button>
+      </div>
+      
+      <!-- Нижнее меню -->
+      <div id="bottom-menu" style="display: flex; justify-content: space-around; padding: 10px;">
+        <button id="friends-button" style="font-size: 16px;">Друзья</button>
+        <button id="quests-button" style="font-size: 16px;">Задания</button>
+        <button id="shop-button" style="font-size: 16px;">Магазин</button>
+        <button id="play-button" style="font-size: 18px; font-weight: bold;">Играть</button>
+        <button id="drop-button" style="font-size: 16px;">Дроп</button>
+        <button id="about-button" style="font-size: 16px;">О нас</button>
+      </div>
+      
+      <!-- Events -->
+      <div id="event-container" style="display: none;">
+        <h3>Событие!</h3>
+        <div id="event-content"></div>
+        <button id="event-close">Закрыть</button>
+      </div>
+      
+      <!-- Fortune Wheel -->
+      <div id="wheel-container" style="display: none;">
+        <h3>Колесо фортуны</h3>
+        <div id="wheel">
+          <div class="wheel-segment" style="--i:0;"><span>Oil +10</span></div>
+          <div class="wheel-segment" style="--i:1;"><span>Промах</span></div>
+          <div class="wheel-segment" style="--i:2;"><span>Oil +50</span></div>
+          <div class="wheel-segment" style="--i:3;"><span>Звезда +1</span></div>
+          <div class="wheel-segment" style="--i:4;"><span>Oil +5</span></div>
+          <div class="wheel-segment" style="--i:5;"><span>TON +0.1</span></div>
+          <div class="wheel-segment" style="--i:6;"><span>Oil +25</span></div>
+          <div class="wheel-segment" style="--i:7;"><span>Промах</span></div>
+        </div>
+        <button id="spin-wheel">Крутить</button>
+        <div id="wheel-result"></div>
+        <button id="wheel-close">Закрыть</button>
+      </div>
+      
+      <!-- Battle Mode -->
+      <div id="battle-mode" style="display: none;">
+        <button id="classic-battle">Бой с ботом</button>
+        <button id="extended-battle">Расширенный бой с ботом</button>
+        <button id="online-battle">Онлайн бой (1 на 1)</button>
+        <button id="tournament-battle">Турнир до 3 побед</button>
+        <button id="back-to-main">Назад</button>
+      </div>
+      
+      <!-- Alliances -->
+      <div id="alliance-container" style="display: none;">
+        <h3>Альянс</h3>
+        <div id="alliance-info">
+          <div id="alliance-name">Название альянса</div>
+          <div id="alliance-members">Участники: <span id="member-count">0</span></div>
+        </div>
+        <div id="alliance-controls">
+          <button id="create-alliance">Создать альянс</button>
+          <button id="join-alliance">Вступить в альянс</button>
+          <button id="leave-alliance">Покинуть альянс</button>
+        </div>
+        <div id="alliance-chat">
+          <div id="alliance-messages"></div>
+          <input type="text" id="alliance-input" placeholder="Сообщение в альянсе...">
+        </div>
+        <div id="alliance-benefits">
+          <h4>Бонусы альянса</h4>
+          <div>+5% к добыче нефти</div>
+          <div>+10% к наградам за бой</div>
+        </div>
+      </div>
+      
+      <!-- Multiplayer -->
+      <div id="multiplayer-container" style="display: none;">
+        <h3>Мультиплеер</h3>
+        <div id="player-list">
+          <h4>Игроки онлайн</h4>
+          <div id="online-players"></div>
+        </div>
+        <div id="challenge-controls">
+          <button id="challenge-player">Вызвать на бой</button>
+          <button id="send-trade">Предложить обмен</button>
+        </div>
+        <div id="trade-system" style="display: none;">
+          <h4>Система обмена</h4>
+          <div>Отдать: <input type="number" id="trade-oil" placeholder="Oil"></div>
+          <div>Получить: <input type="number" id="trade-stars" placeholder="Звёзды"></div>
+          <button id="send-trade-offer">Отправить предложение</button>
+        </div>
+      </div>
+      
+      <!-- Battle Field -->
+      <div id="battle-container" style="display: none;">
+        <h3>Морской бой</h3>
+        <div id="game-modes">
+          <button id="classic-mode">Классический</button>
+          <button id="extended-mode">Расширенный</button>
+        </div>
+        <div id="field-size-selector" style="margin: 10px 0;">
+          <label>Размер поля:</label>
+          <button id="size-10" class="size-btn active">10×10</button>
+          <button id="size-12" class="size-btn">12×12</button>
+        </div>
+        <div id="battle-fields">
+          <div id="player-field" class="field"></div>
+          <div id="enemy-field" class="field"></div>
+        </div>
+        <div id="battle-controls">
+          <button id="auto-place">Авто-расстановка</button>
+          <button id="start-battle">Начать бой</button>
+          <button id="surrender">Сдаться</button>
+        </div>
+        <div id="battle-chat">
+          <div id="chat-messages"></div>
+          <input type="text" id="chat-input" placeholder="Сообщение...">
+        </div>
+      </div>
+      
+      <!-- Settings Modal -->
+      <div id="settings-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+        <div style="background: white; margin: 10% auto; padding: 20px; border: 2px solid #000; border-radius: 10px; width: 80%; max-width: 300px;">
+          <h3>Настройки</h3>
+          <div style="margin: 10px 0;">
+            <input type="checkbox" id="sound-toggle" checked>
+            <label for="sound-toggle">Звук</label>
+          </div>
+          <div style="margin: 10px 0;">
+            <input type="checkbox" id="vibration-toggle" checked>
+            <label for="vibration-toggle">Вибрация</label>
+          </div>
+          <div style="margin: 10px 0;">
+            <label>Язык:</label>
+            <select id="language-select" style="padding: 5px; margin-left: 10px;">
+              <option value="ru">Русский</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <button id="close-settings" style="margin-top: 20px; padding: 10px;">Закрыть</button>
+        </div>
+      </div>
+      
+      <!-- Wallet Modal -->
+      <div id="wallet-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+        <div style="background: white; margin: 10% auto; padding: 20px; border: 2px solid #000; border-radius: 10px; width: 80%; max-width: 300px;">
+          <h3>Кошелек</h3>
+          <div style="margin: 10px 0;">
+            <div>Oil: <span id="wallet-oil">0</span></div>
+            <div>TON: <span id="wallet-ton">0</span></div>
+            <div>Адрес: <span id="wallet-address">-</span></div>
+          </div>
+          <h4>Купить Oil за TON</h4>
+          <div style="margin: 10px 0;">
+            <button id="buy-oil-ton" data-amount="0.1" style="padding: 8px;">0.1 TON → 100 Oil</button>
+          </div>
+          <h4>Купить за Telegram Stars</h4>
+          <div style="margin: 10px 0;">
+            <button id="buy-oil-stars" data-amount="50" style="padding: 8px;">50 Stars → 200 Oil</button>
+          </div>
+          <h4>История транзакций</h4>
+          <div id="transaction-history" style="max-height: 150px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin: 10px 0;">
+            <!-- Транзакции будут добавляться сюда -->
+          </div>
+          <button id="withdraw-button">Заявка на вывод</button>
+          <button id="close-wallet" style="margin-top: 10px; padding: 10px;">Закрыть</button>
+        </div>
+      </div>
+      
+      <!-- Chest Modal -->
+      <div id="chest-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+        <div style="background: white; margin: 10% auto; padding: 20px; border: 2px solid #000; border-radius: 10px; width: 80%; max-width: 300px;">
+          <h3>Ежедневные задания</h3>
+          <div id="daily-quests">
+            <div class="quest-item" style="margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+              <input type="checkbox" id="quest1"> <label for="quest1">Сыграть 1 бой</label> <span class="quest-reward">+20 Oil</span>
+            </div>
+            <div class="quest-item" style="margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+              <input type="checkbox" id="quest2"> <label for="quest2">Собрать Oil</label> <span class="quest-reward">+15 Oil</span>
+            </div>
+            <div class="quest-item" style="margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+              <input type="checkbox" id="quest3"> <label for="quest3">Крутить колесо</label> <span class="quest-reward">+10 Oil</span>
+            </div>
+            <div class="quest-item" style="margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+              <input type="checkbox" id="quest4"> <label for="quest4">Победить в битве</label> <span class="quest-reward">+30 Oil</span>
+            </div>
+            <div class="quest-item" style="margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+              <input type="checkbox" id="quest5"> <label for="quest5">Пригласить друга</label> <span class="quest-reward">+25 Oil</span>
+            </div>
+          </div>
+          <div style="margin: 10px 0; text-align: center; font-weight: bold;">
+            Общий приз: 100 Oil
+          </div>
+          <button id="claim-quests">Получить награду</button>
+          <button id="close-chest" style="margin-top: 10px; padding: 10px;">Закрыть</button>
+        </div>
+      </div>
+      
+      <!-- Raffle Modal -->
+      <div id="raffle-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+        <div style="background: white; margin: 10% auto; padding: 20px; border: 2px solid #000; border-radius: 10px; width: 80%; max-width: 300px;">
+          <h3>Еженедельный розыгрыш</h3>
+          <div style="margin: 10px 0;">
+            <p>Покупайте билеты для участия в розыгрыше:</p>
+            <div style="display: flex; align-items: center; margin: 10px 0;">
+              <input type="number" id="ticket-quantity" min="1" value="1" style="width: 60px; padding: 5px;">
+              <button id="buy-ticket" style="margin-left: 10px; padding: 5px;">Купить билет</button>
+            </div>
+          </div>
+          <div style="margin: 10px 0;">
+            <h4>Призы:</h4>
+            <div>1 место: Самый высокий приз</div>
+            <div>2-11 места: Приз</div>
+            <div>12-61 места: Символический приз</div>
+          </div>
+          <button id="raffle-history">История розыгрышей</button>
+          <button id="close-raffle" style="margin-top: 10px; padding: 10px;">Закрыть</button>
+        </div>
+      </div>
+      
+      <!-- Player Stats Modal -->
+      <div id="stats-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+        <div style="background: white; margin: 10% auto; padding: 20px; border: 2px solid #000; border-radius: 10px; width: 80%; max-width: 300px;">
+          <h3>Статистика игрока</h3>
+          <div style="margin: 10px 0;">
+            <div>Победы: <span id="stats-wins">0</span></div>
+            <div>Поражения: <span id="stats-losses">0</span></div>
+            <div>Всего боев: <span id="stats-total">0</span></div>
+            <div>Повержено адмиралов: <span id="stats-admirals">0</span></div>
+            <div>Получено трофеев: <span id="stats-trophies">0</span></div>
+          </div>
+          <button id="close-stats" style="margin-top: 20px; padding: 10px;">Закрыть</button>
+        </div>
+      </div>
+      
+      <!-- Friends Modal -->
+      <div id="friends-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+        <div style="background: white; margin: 10% auto; padding: 20px; border: 2px solid #000; border-radius: 10px; width: 80%; max-width: 300px;">
+          <h3>Друзья</h3>
+          <div style="margin: 10px 0;">
+            <h4>Реферальная система</h4>
+            <div>Ваша реферальная ссылка:</div>
+            <input type="text" id="referral-link" value="https://t.me/seafrontier_bot?start=player123" readonly style="width: 100%; padding: 5px; margin: 5px 0;">
+            <button id="copy-referral" style="margin: 10px 0; padding: 5px;">Копировать ссылку</button>
+          </div>
+          <div style="margin: 10px 0;">
+            <h4>Ваши рефералы</h4>
+            <div id="referral-list" style="max-height: 150px; overflow-y: auto; border: 1px solid #ddd; padding: 10px;">
+              <!-- Список рефералов будет добавляться сюда -->
+              <div style="margin: 5px 0; padding: 5px; border-bottom: 1px solid #eee;">Друг1</div>
+              <div style="margin: 5px 0; padding: 5px; border-bottom: 1px solid #eee;">Друг2</div>
+              <div style="margin: 5px 0; padding: 5px; border-bottom: 1px solid #eee;">Друг3</div>
+            </div>
+          </div>
+          <div style="margin: 10px 0;">
+            <h4>Ваш бонус</h4>
+            <div>Получено: <span id="referral-reward">150</span> Oil</div>
+            <div>Активные рефералы: <span id="active-referrals">3</span></div>
+          </div>
+          <button id="close-friends" style="margin-top: 20px; padding: 10px;">Закрыть</button>
+        </div>
+      </div>
+      
+      <!-- Upgrades Modal -->
+      <div id="upgrades-container" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+        <div style="background: white; margin: 10% auto; padding: 20px; border: 2px solid #000; border-radius: 10px; width: 80%; max-width: 300px;">
+          <h3>Апгрейды платформы</h3>
+          <button id="upgrade-storage">Улучшить хранилище</button>
+          <button id="upgrade-generator">Улучшить генератор</button>
+          <button id="upgrade-workers">Нанять рабочих</button>
+          <button id="upgrade-pump">Улучшить насос</button>
+          <button id="close-upgrades" style="margin-top: 20px; padding: 10px;">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./game.js" type="module"></script>
+  <script src="./battle.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — Sea Frontier</title>
+  <link href="./style.css" rel="stylesheet">
+  <script src="./admin.js" defer></script>
+  <style>
+    .admin-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .admin-header {
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+
+    .admin-tab {
+      padding: 10px 20px;
+      background: #e0e0e0;
+      border: 2px solid #000;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .admin-tab.active {
+      background: #ffeb3b;
+      border-bottom: none;
+    }
+
+    .admin-content {
+      border: 2px solid #000;
+      border-radius: 0 8px 8px 8px;
+      padding: 20px;
+      background: #f9f9f9;
+      min-height: 400px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 8px;
+      border: 2px solid #000;
+      border-radius: 5px;
+      font-family: inherit;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .btn {
+      background: #4caf50;
+      border: 3px solid #000;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #000;
+      font-family: 'Comic Sans MS', cursive;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 1px 1px 0 #000;
+    }
+
+    .btn-danger {
+      background: #f44336;
+    }
+
+    .btn-warning {
+      background: #ff9800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    table, th, td {
+      border: 2px solid #000;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #e0e0e0;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .log-entry {
+      padding: 8px;
+      margin: 5px 0;
+      background: #f0f0f0;
+      border-left: 4px solid #0066cc;
+    }
+
+    .chart-container {
+      height: 300px;
+      margin: 20px 0;
+      border: 1px dashed #000;
+      background: #e6f7ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 5px;
+      background: #e0e0e0;
+      border: 1px solid #000;
+      border-radius: 15px;
+      font-size: 0.9em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      border-bottom: 2px solid #000;
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      padding: 10px 20px;
+      background: #f0f0f0;
+      border: 2px solid #000;
+      border-bottom: none;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+
+    .nav-tab.active {
+      background: #fff;
+      border-color: #000;
+      margin-top: -2px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 15% auto;
+      padding: 20px;
+      border: 3px solid #000;
+      border-radius: 10px;
+      width: 60%;
+      max-width: 500px;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tabs-container {
+      display: none;
+    }
+
+    .tabs-container.active {
+      display: block;
+    }
+
+    .upload-preview {
+      margin-top: 10px;
+      max-width: 200px;
+      max-height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>Админ-панель Sea Frontier</h1>
+      <div>Добро пожаловать, <span id="admin-username">Администратор</span> | <a href="#" id="logout-link">Выйти</a></div>
+    </div>
+
+    <div class="admin-tabs">
+      <div class="admin-tab active" data-tab="economy">Экономика</div>
+      <div class="admin-tab" data-tab="upgrades">Апгрейды</div>
+      <div class="admin-tab" data-tab="events">События</div>
+      <div class="admin-tab" data-tab="shop">Магазин</div>
+      <div class="admin-tab" data-tab="users">Пользователи</div>
+      <div class="admin-tab" data-tab="content">Контент</div>
+      <div class="admin-tab" data-tab="donations">Донаты</div>
+      <div class="admin-tab" data-tab="analytics">Аналитика</div>
+      <div class="admin-tab" data-tab="settings">Настройки</div>
+      <div class="admin-tab" data-tab="notifications">Уведомления</div>
+      <div class="admin-tab" data-tab="ranks">Звания</div>
+      <div class="admin-tab" data-tab="battle">Бои</div>
+    </div>
+
+    <div class="admin-content" id="economy">
+      <h2>Настройка экономики</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Скорость добычи oil (oil/сек)</label>
+          <input type="number" id="oil-per-second" step="0.01" value="0.1">
+        </div>
+        <div class="form-group">
+          <label>Вместимость хранилища (макс. oil)</label>
+          <input type="number" id="storage-capacity" value="100">
+        </div>
+      </div>
+      <h3>Награды за действия</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Победа в бою (oil)</label>
+          <input type="number" id="win-oil-reward" value="50">
+        </div>
+        <div class="form-group">
+          <label>Поражение в бою (oil)</label>
+          <input type="number" id="loss-oil-reward" value="5">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Победа в бою (звёзды)</label>
+          <input type="number" id="win-stars-reward" value="1">
+        </div>
+        <div class="form-group">
+          <label>Поражение в бою (звёзды)</label>
+          <input type="number" id="loss-stars-reward" value="0">
+        </div>
+      </div>
+      <h3>Штрафы за поражение от пиратов</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Минимум (%)</label>
+          <input type="number" id="pirate-loss-min" value="10" min="0" max="100">%
+        </div>
+        <div class="form-group">
+          <label>Максимум (%)</label>
+          <input type="number" id="pirate-loss-max" value="25" min="0" max="100">%
+        </div>
+      </div>
+      <button class="btn" id="save-economy">Сохранить изменения</button>
+    </div>
+
+    <div class="admin-content hidden" id="upgrades">
+      <h2>Управление апгрейдами платформы</h2>
+      <button class="btn" id="add-upgrade">+ Добавить модуль</button>
+      <table id="upgrades-table">
+        <tr>
+          <th>Модуль</th>
+          <th>Стоимость (уровень 1)</th>
+          <th>Прогрессия</th>
+          <th>Бонус</th>
+          <th>Действия</th>
+        </tr>
+        <tr data-upgrade="storage">
+          <td>Улучшить хранилище</td>
+          <td><input type="number" value="10" class="upgrade-cost"></td>
+          <td><input type="text" value="x2" class="upgrade-growth"></td>
+          <td><input type="text" value="+50 oil" class="upgrade-effect"></td>
+          <td><button class="btn btn-danger delete-upgrade">Удалить</button></td>
+        </tr>
+        <tr data-upgrade="generator">
+          <td>Улучшить генератор</td>
+          <td><input type="number" value="15" class="upgrade-cost"></td>
+          <td><input type="text" value="x2" class="upgrade-growth"></td>
+          <td><input type="text" value="+0.05 oil/сек" class="upgrade-effect"></td>
+          <td><button class="btn btn-danger delete-upgrade">Удалить</button></td>
+        </tr>
+        <tr data-upgrade="workers">
+          <td>Нанять рабочих</td>
+          <td><input type="number" value="20" class="upgrade-cost"></td>
+          <td><input type="text" value="x2" class="upgrade-growth"></td>
+          <td><input type="text" value="+0.1 oil/сек" class="upgrade-effect"></td>
+          <td><button class="btn btn-danger delete-upgrade">Удалить</button></td>
+        </tr>
+        <tr data-upgrade="pump">
+          <td>Улучшить насос</td>
+          <td><input type="number" value="25" class="upgrade-cost"></td>
+          <td><input type="text" value="x2" class="upgrade-growth"></td>
+          <td><input type="text" value="+0.02 oil/сек" class="upgrade-effect"></td>
+          <td><button class="btn btn-danger delete-upgrade">Удалить</button></td>
+        </tr>
+      </table>
+      <div class="form-row" style="margin-top: 20px;">
+        <div class="form-group">
+          <label>Массовое изменение стоимости (%)</label>
+          <input type="number" id="bulk-cost-change" value="10">
+        </div>
+        <div class="form-group" style="align-self: end;">
+          <button class="btn btn-warning" id="apply-bulk-cost">Применить ко всем</button>
+        </div>
+      </div>
+      <button class="btn" id="save-upgrades">Сохранить изменения</button>
+    </div>
+
+    <div class="admin-content hidden" id="events">
+      <h2>Управление событиями на платформе</h2>
+      <table>
+        <tr>
+          <th>Событие</th>
+          <th>Вероятность (% в час)</th>
+          <th>Длительность (мин)</th>
+          <th>Награда/Штраф</th>
+        </tr>
+        <tr>
+          <td>Авария</td>
+          <td><input type="number" value="40" min="0" max="100">%</td>
+          <td><input type="number" value="15" min="1"> мин</td>
+          <td>Остановка добычи</td>
+        </tr>
+        <tr>
+          <td>Нападение пиратов</td>
+          <td><input type="number" value="30" min="0" max="100">%</td>
+          <td>Бой</td>
+          <td>Победа: +oil, Поражение: -oil</td>
+        </tr>
+        <tr>
+          <td>Шторм</td>
+          <td><input type="number" value="20" min="0" max="100">%</td>
+          <td><input type="number" value="30" min="1"> мин</td>
+          <td>Остановка добычи</td>
+        </tr>
+        <tr>
+          <td>Утечка нефти</td>
+          <td><input type="number" value="10" min="0" max="100">%</td>
+          <td><input type="number" value="20" min="1"> мин</td>
+          <td>Потеря 10 oil</td>
+        </tr>
+      </table>
+      <button class="btn" id="add-event">+ Добавить событие</button>
+      <button class="btn" id="save-events" style="margin-top: 20px;">Сохранить изменения</button>
+    </div>
+
+    <div class="admin-content hidden" id="shop">
+      <h2>Управление магазином</h2>
+      <button class="btn" id="add-shop-item">+ Добавить товар</button>
+      <table id="shop-table">
+        <tr>
+          <th>Товар</th>
+          <th>Цена (oil)</th>
+          <th>Цена (звёзды)</th>
+          <th>Цена (TON)</th>
+          <th>Категория</th>
+          <th>Скидка (%)</th>
+          <th>Действия</th>
+        </tr>
+        <tr>
+          <td>Удвоить oil</td>
+          <td><input type="number" value="100"></td>
+          <td><input type="number" value="5"></td>
+          <td><input type="number" value="0.1"></td>
+          <td><select><option>Ресурсы</option><option>Прочее</option></select></td>
+          <td><input type="number" value="0" min="0" max="100">%</td>
+          <td><button class="btn btn-danger">Удалить</button></td>
+        </tr>
+        <tr>
+          <td>Пропуск события</td>
+          <td><input type="number" value="50"></td>
+          <td><input type="number" value="3"></td>
+          <td><input type="number" value="0.05"></td>
+          <td><select><option>Инструменты</option><option>Прочее</option></select></td>
+          <td><input type="number" value="0" min="0" max="100">%</td>
+          <td><button class="btn btn-danger">Удалить</button></td>
+        </tr>
+      </table>
+      <h3>Категории товаров</h3>
+      <div id="categories-list">
+        <span class="tag">Ресурсы</span>
+        <span class="tag">Инструменты</span>
+        <span class="tag">Прочее</span>
+      </div>
+      <div class="form-row" style="margin-top: 10px;">
+        <div class="form-group">
+          <input type="text" id="new-category" placeholder="Новая категория">
+        </div>
+        <div class="form-group" style="align-self: end;">
+          <button class="btn" id="add-category">Добавить</button>
+        </div>
+      </div>
+      <button class="btn" id="save-shop" style="margin-top: 20px;">Сохранить изменения</button>
+    </div>
+
+    <div class="admin-content hidden" id="users">
+      <h2>Управление пользователями</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="user-search" placeholder="Поиск по ID, нику...">
+        </div>
+        <div class="form-group" style="align-self: end;">
+          <button class="btn" id="search-users">Найти</button>
+        </div>
+      </div>
+      <table id="users-table">
+        <tr>
+          <th>ID</th>
+          <th>Ник</th>
+          <th>Звание</th>
+          <th>Oil</th>
+          <th>Звёзды</th>
+          <th>Дата регистрации</th>
+          <th>Статус</th>
+          <th>Действия</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Капитан Джек</td>
+          <td>Адмирал</td>
+          <td>1543.2</td>
+          <td>23</td>
+          <td>2025-03-15</td>
+          <td>Активен</td>
+          <td>
+            <button class="btn btn-warning user-action" data-action="view">Просмотр</button>
+            <button class="btn btn-danger user-action" data-action="ban">Блокировка</button>
+          </td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Пират Рыжий</td>
+          <td>Капитан</td>
+          <td>876.5</td>
+          <td>12</td>
+          <td>2025-03-18</td>
+          <td>Активен</td>
+          <td>
+            <button class="btn btn-warning user-action" data-action="view">Просмотр</button>
+            <button class="btn btn-danger user-action" data-action="ban">Блокировка</button>
+          </td>
+        </tr>
+      </table>
+      <button class="btn" id="export-users">Экспорт в CSV</button>
+    </div>
+
+    <div class="admin-content hidden" id="content">
+      <h2>Управление контентом</h2>
+      <div class="form-group">
+        <label>Загрузить аватар</label>
+        <input type="file" accept="image/*" id="avatar-upload">
+        <button class="btn" id="upload-avatar">Загрузить</button>
+      </div>
+      <div class="form-group">
+        <label>Загрузить скин корабля</label>
+        <input type="file" accept="image/*" id="skin-upload">
+        <button class="btn" id="upload-skin">Загрузить</button>
+      </div>
+      <div class="form-group">
+        <label>Загрузить экран загрузки</label>
+        <input type="file" accept="image/*,video/*" id="loading-upload">
+        <button class="btn" id="upload-loading">Загрузить</button>
+      </div>
+      <div class="form-group">
+        <label>Загрузить звуковой эффект</label>
+        <input type="file" accept="audio/*" id="sound-upload">
+        <button class="btn" id="upload-sound">Загрузить</button>
+      </div>
+      <h3>Текущие аватары</h3>
+      <div class="content-gallery" id="avatars-gallery">
+        <img src="https://via.placeholder.com/80" alt="Avatar">
+        <img src="https://via.placeholder.com/80" alt="Avatar">
+      </div>
+      <h3>Текущие скины</h3>
+      <div class="content-gallery" id="skins-gallery">
+        <img src="https://via.placeholder.com/100x80" alt="Skin">
+        <img src="https://via.placeholder.com/100x80" alt="Skin">
+      </div>
+    </div>
+
+    <div class="admin-content hidden" id="donations">
+      <h2>Управление донатами и токеном OIL</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Цель донатов (TON)</label>
+          <input type="number" id="donation-goal" value="100">
+        </div>
+        <div class="form-group">
+          <label>Собрано (TON)</label>
+          <input type="number" id="donation-collected" value="47.5">
+        </div>
+      </div>
+      <div class="progress-bar" style="height: 30px; border: 2px solid #000; border-radius: 8px; overflow: hidden; margin: 20px 0;">
+        <div id="donation-progress" style="height: 100%; width: 47.5%; background: #4caf50;"></div>
+      </div>
+      <div class="form-group">
+        <label>Поддерживаемые токены</label>
+        <div id="tokens-list">
+          <span class="tag">TON</span>
+          <span class="tag">USDT</span>
+          <span class="tag">NOT</span>
+        </div>
+        <div class="form-row" style="margin-top: 10px;">
+          <div class="form-group">
+            <input type="text" id="new-token" placeholder="Новый токен (например, BTC)">
+          </div>
+          <div class="form-group" style="align-self: end;">
+            <button class="btn" id="add-token">Добавить</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Конвертация в токены OIL</label>
+          <input type="text" id="conversion-ratio" value="1 TON = 1000 OIL">
+        </div>
+      </div>
+      <button class="btn" id="publish-token" style="background: #9c27b0;">Опубликовать токен OIL</button>
+    </div>
+
+    <div class="admin-content hidden" id="analytics">
+      <h2>Статистика и аналитика</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Период</label>
+          <select id="analytics-period">
+            <option>Последние 24 часа</option>
+            <option>Последняя неделя</option>
+            <option>Последний месяц</option>
+          </select>
+        </div>
+        <div class="form-group" style="align-self: end;">
+          <button class="btn" id="refresh-analytics">Обновить</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0;">
+        <div class="metric-card" style="padding: 15px; background: #e6f7ff; border: 2px solid #0066cc; border-radius: 8px; text-align: center;">
+          <div class="metric-label" style="font-weight: bold;">Активные игроки</div>
+          <div class="metric-value" style="font-size: 1.5em; margin: 5px 0;">1,247</div>
+        </div>
+        <div class="metric-card" style="padding: 15px; background: #e6f7ff; border: 2px solid #0066cc; border-radius: 8px; text-align: center;">
+          <div class="metric-label" style="font-weight: bold;">Средний онлайн</div>
+          <div class="metric-value" style="font-size: 1.5em; margin: 5px 0;">842</div>
+        </div>
+        <div class="metric-card" style="padding: 15px; background: #e6f7ff; border: 2px solid #0066cc; border-radius: 8px; text-align: center;">
+          <div class="metric-label" style="font-weight: bold;">ARPU</div>
+          <div class="metric-value" style="font-size: 1.5em; margin: 5px 0;">$0.47</div>
+        </div>
+      </div>
+
+      <h3>DAU / WAU / MAU</h3>
+      <div class="chart-container">График DAU/WAU/MAU</div>
+
+      <h3>Распределение по званиям</h3>
+      <div class="chart-container">Круговая диаграмма званий</div>
+
+      <h3>Топ-товары по продажам</h3>
+      <table>
+        <tr>
+          <th>Товар</th>
+          <th>Продано</th>
+          <th>Выручка (oil)</th>
+          <th>Выручка (TON)</th>
+        </tr>
+        <tr>
+          <td>Удвоить oil</td>
+          <td>142</td>
+          <td>14,200</td>
+          <td>14.2</td>
+        </tr>
+        <tr>
+          <td>Пропуск события</td>
+          <td>89</td>
+          <td>4,450</td>
+          <td>4.45</td>
+        </tr>
+      </table>
+
+      <button class="btn" id="export-analytics">Экспорт данных</button>
+    </div>
+
+    <div class="admin-content hidden" id="settings">
+      <h2>Настройки игры</h2>
+      <div class="form-group">
+        <label><input type="checkbox" id="battle-classic" checked> Классический бой</label>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="battle-extended"> Расширенный бой</label>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="pirate-system" checked> Система пиратов</label>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="alliances" checked> Альянсы</label>
+      </div>
+      <h3>Таймеры</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ход (сек)</label>
+          <input type="number" id="move-timer" value="30">
+        </div>
+        <div class="form-group">
+          <label>Матч (мин)</label>
+          <input type="number" id="match-timer" value="10">
+        </div>
+        <div class="form-group">
+          <label>События (мин)</label>
+          <input type="number" id="event-timer" value="60">
+        </div>
+      </div>
+      <button class="btn" id="save-settings">Сохранить настройки</button>
+      <h3>Глобальные обновления</h3>
+      <button class="btn btn-warning" id="reset-season">Сбросить сезон</button>
+      <button class="btn btn-warning" id="mass-give-resources">Массовая выдача ресурсов</button>
+    </div>
+
+    <div class="admin-content hidden" id="notifications">
+      <h2>Уведомления и рассылки</h2>
+      <div class="form-group">
+        <label>Тип уведомления</label>
+        <select id="notification-type">
+          <option>Анонс обновления</option>
+          <option>Начало турнира</option>
+          <option>Персональное сообщение</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Заголовок</label>
+        <input type="text" id="notification-title" placeholder="Заголовок уведомления">
+      </div>
+      <div class="form-group">
+        <label>Сообщение</label>
+        <textarea id="notification-message" rows="4" placeholder="Текст сообщения..."></textarea>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="send-to-all"> Отправить всем игрокам</label>
+      </div>
+      <button class="btn" id="send-notification">Отправить</button>
+
+      <h3>Журнал действий</h3>
+      <div id="action-log" style="max-height: 200px; overflow-y: auto; border: 1px solid #000; padding: 10px; background: #f0f0f0;">
+        <div class="log-entry">[2026-04-14 10:30] Администратор изменил скорость добычи oil на 0.15</div>
+        <div class="log-entry">[2026-04-14 10:25] Модератор заблокировал аккаунт ID:2 (Пират Рыжий)</div>
+        <div class="log-entry">[2026-04-14 10:20] Администратор добавил новый товар "Броня для платформы"</div>
+      </div>
+    </div>
+    
+    <div class="admin-content hidden" id="ranks">
+      <h2>Управление званиями</h2>
+      <div id="ranks-categories">
+        <div class="rank-category" data-category="0">
+          <h3>Рядовой состав</h3>
+          <table class="ranks-table">
+            <tr>
+              <th>Звание</th>
+              <th>Требуется XP</th>
+              <th>Бонус (%)</th>
+              <th>Привилегии</th>
+              <th>Возраст</th>
+              <th>Действия</th>
+            </tr>
+            <tr data-rank="0">
+              <td><input type="text" value="Матрос" class="rank-name"></td>
+              <td><input type="number" value="0" class="rank-xp"></td>
+              <td><input type="number" value="0" class="rank-bonus"></td>
+              <td><input type="text" value="Базовый доступ" class="rank-privileges"></td>
+              <td><input type="number" value="18" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="1">
+              <td><input type="text" value="Старший матрос" class="rank-name"></td>
+              <td><input type="number" value="1000" class="rank-xp"></td>
+              <td><input type="number" value="5" class="rank-bonus"></td>
+              <td><input type="text" value="+1 слот для талисмана" class="rank-privileges"></td>
+              <td><input type="number" value="20" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="2">
+              <td><input type="text" value="Старшина 2-й статьи" class="rank-name"></td>
+              <td><input type="number" value="3000" class="rank-xp"></td>
+              <td><input type="number" value="10" class="rank-bonus"></td>
+              <td><input type="text" value="Доступ к ежедневным заданиям" class="rank-privileges"></td>
+              <td><input type="number" value="23" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="3">
+              <td><input type="text" value="Старшина 1-й статьи" class="rank-name"></td>
+              <td><input type="number" value="6000" class="rank-xp"></td>
+              <td><input type="number" value="20" class="rank-bonus"></td>
+              <td><input type="text" value="+1 попытка в турнирах" class="rank-privileges"></td>
+              <td><input type="number" value="26" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+          </table>
+          <button class="btn add-rank">+ Добавить звание</button>
+        </div>
+        <div class="rank-category" data-category="1">
+          <h3>Младший офицерский состав</h3>
+          <table class="ranks-table">
+            <tr>
+              <th>Звание</th>
+              <th>Требуется XP</th>
+              <th>Бонус (%)</th>
+              <th>Привилегии</th>
+              <th>Возраст</th>
+              <th>Действия</th>
+            </tr>
+            <tr data-rank="0">
+              <td><input type="text" value="Главный старшина" class="rank-name"></td>
+              <td><input type="number" value="10000" class="rank-xp"></td>
+              <td><input type="number" value="30" class="rank-bonus"></td>
+              <td><input type="text" value="Доступ к премиум-талисманам" class="rank-privileges"></td>
+              <td><input type="number" value="29" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="1">
+              <td><input type="text" value="Главный корабельный старшина" class="rank-name"></td>
+              <td><input type="number" value="15000" class="rank-xp"></td>
+              <td><input type="number" value="40" class="rank-bonus"></td>
+              <td><input type="text" value="Удвоенный опыт за победы" class="rank-privileges"></td>
+              <td><input type="number" value="32" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="2">
+              <td><input type="text" value="Мичман" class="rank-name"></td>
+              <td><input type="number" value="22000" class="rank-xp"></td>
+              <td><input type="number" value="50" class="rank-bonus"></td>
+              <td><input type="text" value="Эксклюзивные скины кораблей" class="rank-privileges"></td>
+              <td><input type="number" value="35" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="3">
+              <td><input type="text" value="Старший мичман" class="rank-name"></td>
+              <td><input type="number" value="30000" class="rank-xp"></td>
+              <td><input type="number" value="60" class="rank-bonus"></td>
+              <td><input type="text" value="+1 спецдействие в расширенном режиме" class="rank-privileges"></td>
+              <td><input type="number" value="38" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+          </table>
+          <button class="btn add-rank">+ Добавить звание</button>
+        </div>
+        <div class="rank-category" data-category="2">
+          <h3>Старший офицерский состав</h3>
+          <table class="ranks-table">
+            <tr>
+              <th>Звание</th>
+              <th>Требуется XP</th>
+              <th>Бонус (%)</th>
+              <th>Привилегии</th>
+              <th>Возраст</th>
+              <th>Действия</th>
+            </tr>
+            <tr data-rank="0">
+              <td><input type="text" value="Младший лейтенант" class="rank-name"></td>
+              <td><input type="number" value="40000" class="rank-xp"></td>
+              <td><input type="number" value="70" class="rank-bonus"></td>
+              <td><input type="text" value="Снижение стоимости апгрейдов на 5%" class="rank-privileges"></td>
+              <td><input type="number" value="40" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="1">
+              <td><input type="text" value="Лейтенант" class="rank-name"></td>
+              <td><input type="number" value="55000" class="rank-xp"></td>
+              <td><input type="number" value="80" class="rank-bonus"></td>
+              <td><input type="text" value="+2 слота для талисманов" class="rank-privileges"></td>
+              <td><input type="number" value="43" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="2">
+              <td><input type="text" value="Старший лейтенант" class="rank-name"></td>
+              <td><input type="number" value="75000" class="rank-xp"></td>
+              <td><input type="number" value="90" class="rank-bonus"></td>
+              <td><input type="text" value="Приоритет в поиске соперников" class="rank-privileges"></td>
+              <td><input type="number" value="46" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="3">
+              <td><input type="text" value="Капитан-лейтенант" class="rank-name"></td>
+              <td><input type="number" value="100000" class="rank-xp"></td>
+              <td><input type="number" value="100" class="rank-bonus"></td>
+              <td><input type="text" value="Доступ к элитным турнирам" class="rank-privileges"></td>
+              <td><input type="number" value="50" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+          </table>
+          <button class="btn add-rank">+ Добавить звание</button>
+        </div>
+        <div class="rank-category" data-category="3">
+          <h3>Высший офицерский состав</h3>
+          <table class="ranks-table">
+            <tr>
+              <th>Звание</th>
+              <th>Требуется XP</th>
+              <th>Бонус (%)</th>
+              <th>Привилегии</th>
+              <th>Возраст</th>
+              <th>Действия</th>
+            </tr>
+            <tr data-rank="0">
+              <td><input type="text" value="Капитан 3-го ранга" class="rank-name"></td>
+              <td><input type="number" value="130000" class="rank-xp"></td>
+              <td><input type="number" value="110" class="rank-bonus"></td>
+              <td><input type="text" value="+1 уровень хранилища бесплатно" class="rank-privileges"></td>
+              <td><input type="number" value="53" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="1">
+              <td><input type="text" value="Капитан 2-го ранга" class="rank-name"></td>
+              <td><input type="number" value="170000" class="rank-xp"></td>
+              <td><input type="number" value="120" class="rank-bonus"></td>
+              <td><input type="text" value="Скидка 10% на покупки за TON" class="rank-privileges"></td>
+              <td><input type="number" value="56" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="2">
+              <td><input type="text" value="Капитан 1-го ранга" class="rank-name"></td>
+              <td><input type="number" value="220000" class="rank-xp"></td>
+              <td><input type="number" value="130" class="rank-bonus"></td>
+              <td><input type="text" value="Двойной бонус за донаты" class="rank-privileges"></td>
+              <td><input type="number" value="59" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="3">
+              <td><input type="text" value="Контр-адмирал" class="rank-name"></td>
+              <td><input type="number" value="280000" class="rank-xp"></td>
+              <td><input type="number" value="140" class="rank-bonus"></td>
+              <td><input type="text" value="Эксклюзивный контент событий" class="rank-privileges"></td>
+              <td><input type="number" value="62" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="4">
+              <td><input type="text" value="Вице-адмирал" class="rank-name"></td>
+              <td><input type="number" value="350000" class="rank-xp"></td>
+              <td><input type="number" value="150" class="rank-bonus"></td>
+              <td><input type="text" value="+3 слота для талисманов" class="rank-privileges"></td>
+              <td><input type="number" value="65" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="5">
+              <td><input type="text" value="Адмирал" class="rank-name"></td>
+              <td><input type="number" value="450000" class="rank-xp"></td>
+              <td><input type="number" value="175" class="rank-bonus"></td>
+              <td><input type="text" value="Персональный флаг платформы" class="rank-privileges"></td>
+              <td><input type="number" value="68" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+            <tr data-rank="6">
+              <td><input type="text" value="Адмирал флота" class="rank-name"></td>
+              <td><input type="number" value="600000" class="rank-xp"></td>
+              <td><input type="number" value="200" class="rank-bonus"></td>
+              <td><input type="text" value="Легендарный скин корабля" class="rank-privileges"></td>
+              <td><input type="number" value="70" class="rank-age"></td>
+              <td><button class="btn btn-danger delete-rank">Удалить</button></td>
+            </tr>
+          </table>
+          <button class="btn add-rank">+ Добавить звание</button>
+        </div>
+      </div>
+      <button class="btn" id="add-category">+ Добавить категорию</button>
+      <button class="btn" id="save-ranks" style="margin-top: 20px;">Сохранить изменения</button>
+    </div>
+
+    <div class="admin-content hidden" id="battle">
+      <h2>Управление боевой системой</h2>
+      
+      <div class="nav-tabs">
+        <div class="nav-tab active" data-tab="balance">Баланс</div>
+        <div class="nav-tab" data-tab="tournaments">Турниры</div>
+        <div class="nav-tab" data-tab="rewards">Награды</div>
+        <div class="nav-tab" data-tab="ai">Бой с ИИ</div>
+      </div>
+
+      <div class="tabs-container active" id="balance">
+        <h3>Баланс классического боя</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Сила корабля (базовая)</label>
+            <input type="number" id="ship-base-power" value="100">
+          </div>
+          <div class="form-group">
+            <label>Множитель талисмана</label>
+            <input type="number" id="talisman-multiplier" value="1.2" step="0.1">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Шанс критического удара (%)</label>
+            <input type="number" id="crit-chance" value="15" min="0" max="100">%
+          </div>
+          <div class="form-group">
+            <label>Множитель крита</label>
+            <input type="number" id="crit-multiplier" value="2.0" step="0.1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Формула расчета силы</label>
+          <textarea id="battle-formula" rows="3">Сила = (Базовая сила + Улучшения) × (1 + Бонус звания/100) × Талисман × (Крит? Множитель : 1)</textarea>
+        </div>
+        <button class="btn" id="save-battle-balance">Сохранить баланс</button>
+      </div>
+
+      <div class="tabs-container" id="tournaments">
+        <h3>Настройка турниров</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Размер турнирной сетки</label>
+            <select id="tournament-size">
+              <option value="16">16 игроков</option>
+              <option value="32" selected>32 игрока</option>
+              <option value="64">64 игрока</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Частота турниров</label>
+            <select id="tournament-frequency">
+              <option value="weekly">Еженедельно</option>
+              <option value="biweekly">Раз в 2 недели</option>
+              <option value="monthly">Ежемесячно</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Минимальное звание для участия</label>
+          <select id="min-rank-for-tournament">
+            <option>Матрос</option>
+            <option>Старший матрос</option>
+            <option>Старшина 2-й статьи</option>
+            <option selected>Старшина 1-й статьи</option>
+            <option>Главный старшина</option>
+            <!-- Другие звания будут добавлены динамически -->
+          </select>
+        </div>
+        <h4>Раунды и призы</h4>
+        <table id="tournament-prizes">
+          <tr>
+            <th>Раунд</th>
+            <th>Победитель (oil)</th>
+            <th>Победитель (звёзды)</th>
+            <th>Победитель (спец. награда)</th>
+          </tr>
+          <tr>
+            <td>Финал</td>
+            <td><input type="number" value="500" class="prize-oil"></td>
+            <td><input type="number" value="10" class="prize-stars"></td>
+            <td><input type="text" value="Титул чемпиона" class="prize-special"></td>
+          </tr>
+          <tr>
+            <td>Полуфинал</td>
+            <td><input type="number" value="250" class="prize-oil"></td>
+            <td><input type="number" value="5" class="prize-stars"></td>
+            <td><input type="text" value="" class="prize-special"></td>
+          </tr>
+          <tr>
+            <td>Четвертьфинал</td>
+            <td><input type="number" value="100" class="prize-oil"></td>
+            <td><input type="number" value="2" class="prize-stars"></td>
+            <td><input type="text" value="" class="prize-special"></td>
+          </tr>
+          <tr>
+            <td>1/8 финала</td>
+            <td><input type="number" value="50" class="prize-oil"></td>
+            <td><input type="number" value="1" class="prize-stars"></td>
+            <td><input type="text" value="" class="prize-special"></td>
+          </tr>
+        </table>
+        <button class="btn" id="save-tournament-settings">Сохранить настройки турниров</button>
+      </div>
+
+      <div class="tabs-container" id="rewards">
+        <h3>Настройка наград за победы</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Базовая награда за победу (oil)</label>
+            <input type="number" id="base-win-reward" value="50">
+          </div>
+          <div class="form-group">
+            <label>Множитель по разнице силы</label>
+            <input type="number" id="power-diff-multiplier" value="0.1" step="0.01">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Максимальный бонус за разницу</label>
+            <input type="number" id="max-power-bonus" value="50" step="1">
+          </div>
+          <div class="form-group">
+            <label>Штраф за поражение (oil)</label>
+            <input type="number" id="loss-penalty" value="5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Формула награды</label>
+          <textarea id="reward-formula" rows="3">Награда = Базовая награда + min(Макс. бонус, (Сила победителя - Сила проигравшего) × Множитель)</textarea>
+        </div>
+        <button class="btn" id="save-rewards-settings">Сохранить настройки наград</button>
+      </div>
+
+      <div class="tabs-container" id="ai">
+        <h3>Настройка боев с ИИ</h3>
+        <div class="form-group">
+          <label>Уровни сложности ИИ</label>
+          <table id="ai-levels">
+            <tr>
+              <th>Уровень</th>
+              <th>Сила ИИ</th>
+              <th>Награда (oil)</th>
+              <th>Награда (звёзды)</th>
+              <th>Действия</th>
+            </tr>
+            <tr data-level="easy">
+              <td>Легкий</td>
+              <td><input type="number" value="80" class="ai-power"></td>
+              <td><input type="number" value="20" class="ai-reward-oil"></td>
+              <td><input type="number" value="1" class="ai-reward-stars"></td>
+              <td><button class="btn btn-danger delete-ai-level">Удалить</button></td>
+            </tr>
+            <tr data-level="medium">
+              <td>Средний</td>
+              <td><input type="number" value="120" class="ai-power"></td>
+              <td><input type="number" value="40" class="ai-reward-oil"></td>
+              <td><input type="number" value="2" class="ai-reward-stars"></td>
+              <td><button class="btn btn-danger delete-ai-level">Удалить</button></td>
+            </tr>
+            <tr data-level="hard">
+              <td>Сложный</td>
+              <td><input type="number" value="180" class="ai-power"></td>
+              <td><input type="number" value="70" class="ai-reward-oil"></td>
+              <td><input type="number" value="3" class="ai-reward-stars"></td>
+              <td><button class="btn btn-danger delete-ai-level">Удалить</button></td>
+            </tr>
+          </table>
+          <button class="btn" id="add-ai-level">+ Добавить уровень</button>
+        </div>
+        <button class="btn" id="save-ai-settings">Сохранить настройки ИИ</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

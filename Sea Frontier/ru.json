@@ -1,0 +1,150 @@
+{
+  "app": {
+    "title": "Sea Frontier"
+  },
+  "topPanel": {
+    "rankButton": "🏆 Топ",
+    "playerInfo": {
+      "name": "Игрок",
+      "rank": "Матрос",
+      "country": "Россия",
+      "xp": "Опыт"
+    },
+    "balances": {
+      "oil": "Oil:",
+      "ton": "TON:"
+    }
+  },
+  "oilPlatform": {
+    "collectButton": "Собрать Oil",
+    "upgradesButton": "Апгрейды"
+  },
+  "fortuneWheel": "Колесо фортуны",
+  "bottomMenu": {
+    "friends": "Друзья",
+    "quests": "Задания",
+    "shop": "Магазин",
+    "play": "Играть",
+    "drop": "Дроп",
+    "about": "О нас"
+  },
+  "eventContainer": {
+    "title": "Событие!",
+    "closeButton": "Закрыть"
+  },
+  "wheelContainer": {
+    "title": "Колесо фортуны",
+    "spinButton": "Крутить",
+    "closeButton": "Закрыть"
+  },
+  "battleMode": {
+    "classic": "Бой с ботом",
+    "extended": "Расширенный бой с ботом",
+    "online": "Онлайн бой (1 на 1)",
+    "tournament": "Турнир до 3 побед",
+    "back": "Назад"
+  },
+  "allianceContainer": {
+    "title": "Альянс",
+    "createButton": "Создать альянс",
+    "joinButton": "Вступить в альянс",
+    "leaveButton": "Покинуть альянс",
+    "benefitsTitle": "Бонусы альянса"
+  },
+  "multiplayerContainer": {
+    "title": "Мультиплеер",
+    "playersOnline": "Игроки онлайн",
+    "challengeButton": "Вызвать на бой",
+    "tradeButton": "Предложить обмен",
+    "systemTitle": "Система обмена",
+    "tradeOfferButton": "Отправить предложение"
+  },
+  "battleContainer": {
+    "title": "Морской бой",
+    "gameModes": {
+      "classic": "Классический",
+      "extended": "Расширенный"
+    },
+    "fieldSizeSelector": {
+      "label": "Размер поля:",
+      "size10": "10×10",
+      "size12": "12×12"
+    },
+    "battleControls": {
+      "autoPlace": "Авто-расстановка",
+      "startBattle": "Начать бой",
+      "surrender": "Сдаться"
+    }
+  },
+  "settingsModal": {
+    "title": "Настройки",
+    "sound": "Звук",
+    "vibration": "Вибрация",
+    "closeButton": "Закрыть"
+  },
+  "walletModal": {
+    "title": "Кошелек",
+    "buyOilTon": "Купить Oil за TON",
+    "buyOilStars": "Купить за Telegram Stars",
+    "transactionHistory": "История транзакций",
+    "withdrawButton": "Заявка на вывод",
+    "closeButton": "Закрыть"
+  },
+  "chestModal": {
+    "title": "Ежедневные задания",
+    "claimButton": "Получить награду",
+    "closeButton": "Закрыть"
+  },
+  "raffleModal": {
+    "title": "Еженедельный розыгрыш",
+    "buyTicketButton": "Купить билет",
+    "historyButton": "История розыгрышей",
+    "closeButton": "Закрыть"
+  },
+  "statsModal": {
+    "title": "Статистика игрока",
+    "closeButton": "Закрыть"
+  },
+  "friendsModal": {
+    "title": "Друзья",
+    "referralSystem": "Реферальная система",
+    "referralLinkLabel": "Ваша реферальная ссылка:",
+    "copyButton": "Копировать ссылку",
+    "yourReferrals": "Ваши рефералы",
+    "yourBonus": "Ваш бонус",
+    "referralRewardLabel": "Получено:",
+    "activeReferralsLabel": "Активные рефералы:",
+    "closeButton": "Закрыть"
+  },
+  "upgradesContainer": {
+    "title": "Апгрейды платформы",
+    "upgradeStorage": "Улучшить хранилище",
+    "upgradeGenerator": "Улучшить генератор",
+    "hireWorkers": "Нанять рабочих",
+    "upgradePump": "Улучшить насос",
+    "closeButton": "Закрыть"
+  },
+  "rankPage": {
+    "title": "Система званий",
+    "rankHistoryTitle": "История повышений",
+    "closeButton": "Закрыть"
+  },
+  "adminPage": {
+    "title": "Админ-панель Sea Frontier",
+    "logoutLink": "Выйти",
+    "tabs": {
+      "economy": "Экономика",
+      "upgrades": "Апгрейды",
+      "events": "События",
+      "shop": "Магазин",
+      "users": "Пользователи",
+      "content": "Контент",
+      "donations": "Донаты",
+      "analytics": "Аналитика",
+      "settings": "Настройки",
+      "notifications": "Уведомления",
+      "ranks": "Звания",
+      "battle": "Бои"
+    }
+  }
+}

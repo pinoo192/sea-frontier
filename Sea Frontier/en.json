@@ -1,0 +1,150 @@
+{
+  "app": {
+    "title": "Sea Frontier"
+  },
+  "topPanel": {
+    "rankButton": "🏆 Top",
+    "playerInfo": {
+      "name": "Player",
+      "rank": "Seaman",
+      "country": "Russia",
+      "xp": "Experience"
+    },
+    "balances": {
+      "oil": "Oil:",
+      "ton": "TON:"
+    }
+  },
+  "oilPlatform": {
+    "collectButton": "Collect Oil",
+    "upgradesButton": "Upgrades"
+  },
+  "fortuneWheel": "Fortune Wheel",
+  "bottomMenu": {
+    "friends": "Friends",
+    "quests": "Quests",
+    "shop": "Shop",
+    "play": "Play",
+    "drop": "Drop",
+    "about": "About"
+  },
+  "eventContainer": {
+    "title": "Event!",
+    "closeButton": "Close"
+  },
+  "wheelContainer": {
+    "title": "Fortune Wheel",
+    "spinButton": "Spin",
+    "closeButton": "Close"
+  },
+  "battleMode": {
+    "classic": "Battle with bot",
+    "extended": "Extended battle with bot",
+    "online": "Online battle (1 vs 1)",
+    "tournament": "Tournament to 3 wins",
+    "back": "Back"
+  },
+  "allianceContainer": {
+    "title": "Alliance",
+    "createButton": "Create alliance",
+    "joinButton": "Join alliance",
+    "leaveButton": "Leave alliance",
+    "benefitsTitle": "Alliance benefits"
+  },
+  "multiplayerContainer": {
+    "title": "Multiplayer",
+    "playersOnline": "Players online",
+    "challengeButton": "Challenge player",
+    "tradeButton": "Propose trade",
+    "systemTitle": "Trade system",
+    "tradeOfferButton": "Send offer"
+  },
+  "battleContainer": {
+    "title": "Sea Battle",
+    "gameModes": {
+      "classic": "Classic",
+      "extended": "Extended"
+    },
+    "fieldSizeSelector": {
+      "label": "Field size:",
+      "size10": "10×10",
+      "size12": "12×12"
+    },
+    "battleControls": {
+      "autoPlace": "Auto-place",
+      "startBattle": "Start battle",
+      "surrender": "Surrender"
+    }
+  },
+  "settingsModal": {
+    "title": "Settings",
+    "sound": "Sound",
+    "vibration": "Vibration",
+    "closeButton": "Close"
+  },
+  "walletModal": {
+    "title": "Wallet",
+    "buyOilTon": "Buy Oil for TON",
+    "buyOilStars": "Buy for Telegram Stars",
+    "transactionHistory": "Transaction history",
+    "withdrawButton": "Withdraw request",
+    "closeButton": "Close"
+  },
+  "chestModal": {
+    "title": "Daily quests",
+    "claimButton": "Claim reward",
+    "closeButton": "Close"
+  },
+  "raffleModal": {
+    "title": "Weekly raffle",
+    "buyTicketButton": "Buy ticket",
+    "historyButton": "Raffle history",
+    "closeButton": "Close"
+  },
+  "statsModal": {
+    "title": "Player statistics",
+    "closeButton": "Close"
+  },
+  "friendsModal": {
+    "title": "Friends",
+    "referralSystem": "Referral system",
+    "referralLinkLabel": "Your referral link:",
+    "copyButton": "Copy link",
+    "yourReferrals": "Your referrals",
+    "yourBonus": "Your bonus",
+    "referralRewardLabel": "Received:",
+    "activeReferralsLabel": "Active referrals:",
+    "closeButton": "Close"
+  },
+  "upgradesContainer": {
+    "title": "Platform upgrades",
+    "upgradeStorage": "Upgrade storage",
+    "upgradeGenerator": "Upgrade generator",
+    "hireWorkers": "Hire workers",
+    "upgradePump": "Upgrade pump",
+    "closeButton": "Close"
+  },
+  "rankPage": {
+    "title": "Rank system",
+    "rankHistoryTitle": "Promotion history",
+    "closeButton": "Close"
+  },
+  "adminPage": {
+    "title": "Admin Panel Sea Frontier",
+    "logoutLink": "Logout",
+    "tabs": {
+      "economy": "Economy",
+      "upgrades": "Upgrades",
+      "events": "Events",
+      "shop": "Shop",
+      "users": "Users",
+      "content": "Content",
+      "donations": "Donations",
+      "analytics": "Analytics",
+      "settings": "Settings",
+      "notifications": "Notifications",
+      "ranks": "Ranks",
+      "battle": "Battles"
+    }
+  }
+}
